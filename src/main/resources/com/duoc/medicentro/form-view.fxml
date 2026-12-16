@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" stylesheets="@medicentro.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.duoc.medicentro.Controller.FormController" prefViewportWidth="620" prefViewportHeight="680">
+    <content>
+        <VBox spacing="12" prefWidth="580">
+            <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+            <Label text="Datos del despacho" styleClass="titulo-formulario"/>
+
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Código"/><TextField fx:id="codigo" promptText="MED-0001"/></VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Tipo de producto"/><ComboBox fx:id="tipo" maxWidth="Infinity"/></VBox>
+            </HBox>
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Nombre"/><TextField fx:id="nombre"/></VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Laboratorio"/><TextField fx:id="laboratorio"/></VBox>
+            </HBox>
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Precio base (CLP)"/><TextField fx:id="precio" promptText="Ej. 12000"/></VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Stock disponible"/><TextField fx:id="stock" promptText="Ej. 10"/></VBox>
+            </HBox>
+
+            <VBox fx:id="camposReceta" spacing="8">
+                <Label text="Medicamento con receta" styleClass="seccion-formulario"/>
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Principio activo"/><TextField fx:id="principio"/></VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Dosis (mg)"/><TextField fx:id="dosis"/></VBox>
+                </HBox>
+                <VBox spacing="5"><Label text="Condición de venta"/><ComboBox fx:id="condicion" maxWidth="Infinity"/></VBox>
+            </VBox>
+
+            <VBox fx:id="camposFormula" spacing="8">
+                <Label text="Fórmula magistral" styleClass="seccion-formulario"/>
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Forma farmacéutica"/><ComboBox fx:id="forma" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Días de vigencia"/><TextField fx:id="dias"/></VBox>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="camposDerma" spacing="8">
+                <Label text="Dermocosmético" styleClass="seccion-formulario"/>
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Tipo de piel"/><ComboBox fx:id="piel" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Contenido"/><TextField fx:id="contenido" promptText="ml o g"/></VBox>
+                </HBox>
+            </VBox>
+
+            <Label text="Paciente" styleClass="seccion-formulario"/>
+            <ComboBox fx:id="pacientes" promptText="Elegir paciente registrado" maxWidth="Infinity"/>
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="RUT"/><TextField fx:id="rut" promptText="12345678-9"/></VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Teléfono (9 dígitos)"/><TextField fx:id="fono" promptText="912345678"/></VBox>
+            </HBox>
+            <VBox spacing="5"><Label text="Nombre del paciente"/><TextField fx:id="pacienteNombre"/></VBox>
+
+            <Label fx:id="mensaje" wrapText="true" styleClass="mensaje"/>
+            <HBox spacing="8">
+                <Button text="Cancelar" onAction="#onCancelar" styleClass="boton-secundario"/>
+                <Button text="Guardar" onAction="#onGuardar" defaultButton="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Label fx:id="etiqueta" visible="false" managed="false"/>
+        </VBox>
+    </content>
+</ScrollPane>
